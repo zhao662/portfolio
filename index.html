@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>赵籽言｜作品集</title>
+<meta name="description" content="赵籽言的个人作品集：用户与社群运营、问题定位、项目推进与 AI 工作流。">
+<link rel="preload" href="assets/portrait-ai.webp" as="image">
+<style>
+  @font-face {
+    font-family: "Anton";
+    src: url("assets/fonts/anton.ttf") format("truetype");
+    font-display: swap;
+  }
+  :root {
+    --night: #140D10;
+    --mist: #EBDDE2;
+    --rose: #C0293F;
+    --pink: #F3A6B5;
+    --butter: #F6EFC6;
+    --ink: #20141A;
+    --display: "Anton", "Avenir Next Condensed", "Arial Narrow", sans-serif;
+    --sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--night); }
+  body { font-family: var(--sans); color: var(--mist); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+  main { overflow-x: clip; }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--pink); outline-offset: 4px; border-radius: 999px; }
+
+  .grad {
+    background: linear-gradient(180deg, #7A2F42 0%, #F3A6B5 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .display { font-family: var(--display); font-weight: 400; text-transform: uppercase; line-height: .9; letter-spacing: .005em; }
+
+  /* ---------- 联系按钮 ---------- */
+  .contact-btn {
+    display: inline-block; text-decoration: none; color: #fff; font-weight: 500; letter-spacing: .12em;
+    padding: .85rem 2.2rem; border-radius: 999px; font-size: .95rem; white-space: nowrap;
+    background: linear-gradient(120deg, #4A0C1C 5%, #C0293F 38%, #EE7C93 70%, #F2DD86 100%);
+    box-shadow: 0 4px 10px rgba(192, 41, 63, .3), 4px 4px 14px rgba(110, 20, 45, .7) inset;
+    outline: 2px solid rgba(255,255,255,.85); outline-offset: -4px;
+    transition: transform .2s ease;
+  }
+  .contact-btn:hover { transform: translateY(-2px); }
+  .ghost-btn {
+    display: inline-block; text-decoration: none; color: var(--mist); font-weight: 500; letter-spacing: .12em;
+    padding: .8rem 2rem; border-radius: 999px; font-size: .95rem; white-space: nowrap;
+    border: 1.5px solid rgba(235,221,226,.7); transition: background .2s;
+  }
+  .ghost-btn:hover { background: rgba(235,221,226,.1); }
+  .btn-row { display: flex; flex-wrap: wrap; gap: .9rem; align-items: center; }
+
+  /* ---------- 首屏 ---------- */
+  .hero { position: relative; height: 100vh; height: 100svh; min-height: 560px; display: flex; flex-direction: column; overflow: clip; }
+  .nav { display: flex; justify-content: space-between; padding: 1.5rem 1.5rem 0; }
+  .nav a { text-decoration: none; font-weight: 500; letter-spacing: .1em; font-size: clamp(.9rem, 1.6vw, 1.25rem); color: var(--mist); transition: opacity .2s; }
+  .nav a:hover { opacity: .7; }
+  .hero h1 {
+    font-size: 17.5vw; white-space: nowrap; text-align: center; width: 100%;
+    margin-top: 1.2rem; overflow: hidden;
+  }
+  .m-br { display: none; }
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 30vw; line-height: .86; white-space: normal; margin-top: 1.5rem; }
+    .m-br { display: inline; }
+    .portrait-wrap { top: 58%; }
+  }
+  .hero-bottom { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; padding: 0 1.5rem 1.75rem; position: relative; z-index: 20; }
+  .hero-bottom p { font-weight: 300; line-height: 1.5; font-size: clamp(.85rem, 1.4vw, 1.25rem); max-width: 20em; }
+  .hero-bottom p small { display: block; margin-top: .35rem; font-size: .8em; opacity: .7; }
+
+  .portrait-wrap {
+    position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%);
+    width: min(88vw, 420px); z-index: 10; touch-action: pan-y;
+  }
+  @media (min-width: 640px) { .portrait-wrap { width: 500px; } }
+  @media (min-width: 1024px) { .portrait-wrap { width: clamp(560px, 74vh, 44vw); } }
+  .portrait-inner { position: relative; }
+  .portrait-inner img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
+  #faceGl { position: absolute; left: -35%; top: -35%; width: 170%; height: 170%; pointer-events: none; }
+  .drag-hint {
+    position: absolute; right: 4%; top: 18%; font-size: .8rem; color: var(--night); background: var(--butter);
+    padding: .25rem .7rem; border-radius: 999px; transform: rotate(6deg); pointer-events: none;
+    transition: opacity .4s;
+  }
+  .drag-hint.gone { opacity: 0; }
+
+  /* 首屏只有这一段入场动画 */
+  @media (prefers-reduced-motion: no-preference) {
+    .in { opacity: 0; transform: translateY(var(--y, 24px)); animation: rise .8s cubic-bezier(.25,.1,.25,1) forwards; animation-delay: var(--d, 0s); }
+    .portrait-wrap .in { --y: 30px; }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+  }
+
+  /* ---------- 成果滚动带 ---------- */
+  .marquee { padding: 7rem 0 2.5rem; display: flex; flex-direction: column; gap: .75rem; }
+  .row { display: flex; gap: .75rem; width: max-content; will-change: transform; }
+  .tile {
+    flex: none; width: 20rem; height: 11rem; border-radius: 1.25rem; padding: 1.25rem 1.4rem;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .tile b { font-family: var(--display); font-weight: 400; font-size: 2.6rem; line-height: 1; letter-spacing: .01em; }
+  .tile span { font-size: 1rem; line-height: 1.45; }
+  .t1 { background: var(--rose); color: #fff; }
+  .t2 { background: var(--pink); color: var(--ink); }
+  .t3 { background: var(--butter); color: var(--ink); }
+  .t4 { border: 1.5px solid rgba(235,221,226,.45); color: var(--mist); }
+  @media (max-width: 640px) { .tile { width: 15rem; height: 9rem; } .tile b { font-size: 2rem; } .tile span { font-size: .9rem; } }
+
+  /* ---------- 关于我 ---------- */
+  .about { padding: 5rem 1.5rem 7rem; }
+  .about h2 { font-size: clamp(3.5rem, 13vw, 10rem); text-align: center; }
+  .about-body { max-width: 62rem; margin: 3.5rem auto 0; display: grid; gap: 2.5rem; align-items: center; }
+  @media (min-width: 860px) { .about-body { grid-template-columns: 19rem 1fr; gap: 4rem; } }
+  .about-photo { width: min(19rem, 78vw); margin: 0 auto; border-radius: 10rem 10rem 1.5rem 1.5rem; overflow: hidden; }
+  .about-photo img { display: block; width: 100%; height: auto; }
+  .reveal { font-size: clamp(1.1rem, 2vw, 1.4rem); line-height: 1.85; font-weight: 500; }
+  .reveal .c { opacity: .18; transition: opacity .12s linear; }
+  .about-cta { margin-top: 2.5rem; }
+
+  /* ---------- 学习坐标 ---------- */
+  .edu { padding: 3rem 1.5rem 6rem; }
+  .sec-head { max-width: 66rem; margin: 0 auto 2.5rem; display: grid; gap: 1rem; align-items: end; }
+  @media (min-width: 860px) { .sec-head { grid-template-columns: 1fr 1fr; gap: 3rem; } }
+  .sec-head h2 { font-size: clamp(3.2rem, 10vw, 7.5rem); }
+  .sec-head p { font-size: 1rem; line-height: 1.8; opacity: .8; max-width: 30rem; }
+  .edu-grid { max-width: 66rem; margin: 0 auto; display: grid; gap: 1.25rem; }
+  @media (min-width: 860px) { .edu-grid { grid-template-columns: 1fr 1fr; gap: 1.5rem; } }
+  .edu-card { border: 1.5px solid rgba(235,221,226,.5); border-radius: 1.75rem; overflow: hidden; background: #1B1216; display: flex; flex-direction: column; }
+  .edu-cover {
+    position: relative; height: 12.5rem; padding: 1rem 1.25rem; display: flex; flex-direction: column; justify-content: space-between;
+    background-size: cover; background-position: center;
+  }
+  .edu-cover.c1 { background-image: linear-gradient(180deg, rgba(20,13,16,.5) 0%, rgba(20,13,16,.05) 38%, rgba(20,13,16,.78) 100%), url("assets/campus-zz.webp"); background-position: center 45%; }
+  .edu-cover.c2 { background-image: linear-gradient(180deg, rgba(20,13,16,.45) 0%, rgba(20,13,16,.05) 38%, rgba(20,13,16,.8) 100%), url("assets/campus-sx.webp"); background-position: center 30%; }
+  .edu-cover .en { text-shadow: 0 2px 12px rgba(0,0,0,.45); }
+  .edu-cover .top { display: flex; justify-content: space-between; align-items: center; font-size: .8rem; }
+  .edu-cover .idx { width: 1.9rem; height: 1.9rem; border-radius: 50%; border: 1px solid rgba(255,255,255,.7); display: grid; place-items: center; font-family: var(--display); font-size: .95rem; }
+  .edu-cover .en { font-family: var(--display); font-size: clamp(1.6rem, 3.2vw, 2.3rem); line-height: 1; text-transform: uppercase; color: rgba(255,255,255,.92); }
+  .edu-info { padding: 1.4rem 1.4rem 1.6rem; display: flex; flex-direction: column; gap: .75rem; flex: 1; }
+  .pills { display: flex; gap: .4rem; flex-wrap: wrap; }
+  .pills span { font-size: .78rem; padding: .15rem .65rem; border-radius: 999px; border: 1px solid rgba(235,221,226,.4); }
+  .pills span.on { background: var(--rose); border-color: var(--rose); color: #fff; }
+  .edu-info h3 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 600; line-height: 1.3; }
+  .edu-info .school { font-size: .9rem; opacity: .7; margin-top: -.4rem; }
+  .edu-info .focus { font-size: .88rem; padding: .5rem .8rem; border-left: 3px solid var(--pink); background: rgba(243,166,181,.08); border-radius: 0 .5rem .5rem 0; }
+  .edu-info .take { font-size: .92rem; line-height: 1.75; opacity: .85; padding-top: .8rem; border-top: 1px solid rgba(235,221,226,.15); margin-top: auto; }
+
+  /* ---------- 一段一段走过来的路 ---------- */
+  .path { padding: 2rem 1.5rem 9rem; }
+  .path-grid { max-width: 66rem; margin: 0 auto; display: grid; gap: 2.5rem; }
+  @media (min-width: 900px) { .path-grid { grid-template-columns: 1fr 1.35fr; gap: 4rem; } .path-intro { position: sticky; top: 6rem; align-self: start; } }
+  .path-intro h2 { font-size: clamp(1.8rem, 3.4vw, 2.35rem); font-weight: 600; line-height: 1.3; }
+  .path-intro p { margin-top: 1.25rem; font-size: 1rem; line-height: 1.9; opacity: .85; }
+  .timeline { list-style: none; position: relative; }
+  .timeline::before { content: ""; position: absolute; left: 1.05rem; top: .5rem; bottom: .5rem; width: 1px; background: rgba(235,221,226,.25); }
+  .timeline li { position: relative; padding-left: 3.4rem; margin-bottom: 1.25rem; }
+  .timeline li:last-child { margin-bottom: 0; }
+  .timeline .dot { position: absolute; left: 0; top: 1.2rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; border: 1.5px solid var(--pink); background: var(--night); display: grid; place-items: center; font-family: var(--display); font-size: .95rem; color: var(--pink); }
+  .tl-card { border: 1px solid rgba(235,221,226,.3); border-radius: 1.4rem; padding: 1.2rem 1.35rem 1.3rem; background: #1B1216; }
+  .tl-card .meta { display: flex; justify-content: space-between; gap: 1rem; font-size: .8rem; opacity: .65; }
+  .tl-card h3 { font-size: clamp(1.25rem, 2.3vw, 1.6rem); font-weight: 600; margin: .35rem 0 .1rem; }
+  .tl-card .role { font-size: .88rem; opacity: .7; }
+  .tl-card p { font-size: .95rem; line-height: 1.8; margin-top: .6rem; }
+  .tl-card .pills { margin-top: .8rem; }
+  .tl-card .pills span { background: rgba(243,166,181,.12); border-color: transparent; }
+
+  /* ---------- 我能做什么 ---------- */
+  .skills { background: var(--butter); color: var(--ink); border-radius: 2.5rem 2.5rem 0 0; padding: 5rem 1.5rem 8rem; }
+  @media (min-width: 768px) { .skills { border-radius: 3.75rem 3.75rem 0 0; padding: 7rem 2.5rem 10rem; } }
+  .skills h2 { font-size: clamp(3.5rem, 13vw, 10rem); text-align: center; color: var(--ink); }
+  .sec-lede { text-align: center; max-width: 34rem; margin: 1rem auto 3.5rem; font-size: 1.02rem; line-height: 1.8; opacity: .75; }
+  .skill-list { list-style: none; max-width: 64rem; margin: 0 auto; }
+  .skill-list li { display: flex; gap: clamp(1rem, 4vw, 3rem); align-items: flex-start; padding: 1.75rem 0; border-top: 1px solid rgba(32,20,26,.16); }
+  .skill-list li:last-child { border-bottom: 1px solid rgba(32,20,26,.16); }
+  .skill-list .n { font-family: var(--display); font-size: clamp(3rem, 9vw, 7.5rem); line-height: .85; color: var(--rose); flex: none; width: 1.3em; }
+  .skill-list h3 { font-size: clamp(1.15rem, 2.2vw, 1.8rem); font-weight: 600; margin-bottom: .35rem; }
+  .skill-list p { font-size: clamp(.95rem, 1.5vw, 1.15rem); line-height: 1.7; opacity: .72; max-width: 38rem; }
+  .skill-list .proof-link { display: inline-block; margin-top: .6rem; font-size: .9rem; font-weight: 600; color: var(--rose); text-decoration: none; border-bottom: 1.5px solid currentColor; }
+  .skill-list .proof-link:hover { opacity: .75; }
+
+  /* ---------- 案例：层叠卡片 ---------- */
+  .cases { position: relative; z-index: 10; background: var(--night); border-radius: 2.5rem 2.5rem 0 0; margin-top: -3rem; padding: 5rem 1rem 4rem; }
+  @media (min-width: 768px) { .cases { border-radius: 3.75rem 3.75rem 0 0; margin-top: -3.5rem; padding: 7rem 2.5rem 5rem; } }
+  .cases h2 { font-size: clamp(3.5rem, 13vw, 10rem); text-align: center; }
+  .cases .sec-lede { margin-bottom: 2.5rem; opacity: .8; }
+  .stack { max-width: 66rem; margin: 0 auto; }
+  .slot { display: contents; }
+  .stack.flat .card { margin-bottom: 1.25rem; }
+  .stack.flat .card { position: relative; top: 0; transform: none !important; }
+  .card {
+    position: sticky; top: calc(5rem + var(--i) * 26px); transform-origin: top center;
+    background: var(--night); border: 2px solid var(--mist); border-radius: 2.25rem;
+    padding: clamp(1.25rem, 3vw, 2.5rem); will-change: transform;
+  }
+  @media (min-width: 768px) { .card { border-radius: 3rem; top: calc(7rem + var(--i) * 26px); } }
+  .card-head { display: flex; gap: 1.25rem; align-items: flex-start; flex-wrap: wrap; }
+  .card-head .n { font-family: var(--display); font-size: clamp(3rem, 8vw, 6rem); line-height: .85; color: var(--pink); }
+  .card { scroll-margin-top: 6rem; }
+  .card-head .tag { display: inline-block; font-size: .8rem; letter-spacing: .08em; padding: .2rem .7rem; border: 1px solid rgba(235,221,226,.45); border-radius: 999px; margin-bottom: .6rem; }
+  .card-head h3 { font-size: clamp(1.35rem, 3vw, 2.2rem); font-weight: 600; line-height: 1.3; }
+  .card-body { margin-top: 1.75rem; display: grid; gap: 1.5rem; }
+  @media (min-width: 860px) { .card-body { grid-template-columns: 1.1fr 1fr; gap: 2.5rem; } }
+  .card-body dl > div { padding: .7rem 0; border-top: 1px solid rgba(235,221,226,.18); }
+  .card-body dt { font-size: .85rem; opacity: .6; }
+  .card-body dd { font-size: .98rem; line-height: 1.7; }
+  .visual { border-radius: 1.75rem; padding: 1.5rem; background: #24171C; align-self: stretch; display: flex; flex-direction: column; justify-content: center; gap: .9rem; }
+  .visual p.cap { font-size: .85rem; opacity: .65; }
+  .hl { color: var(--butter); font-weight: 600; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; list-style: none; }
+  .chips li { padding: .35rem .9rem; border-radius: 999px; background: var(--pink); color: var(--ink); font-size: .92rem; }
+  .chips li.sep { background: none; padding: 0; color: var(--mist); opacity: .6; }
+  .chips.soft li { background: rgba(243,166,181,.16); color: var(--mist); }
+
+  .bars .bar-row { display: grid; grid-template-columns: 3.6rem 1fr; align-items: center; gap: .75rem; margin-bottom: .6rem; font-size: .9rem; }
+  .bars .bar { height: 2rem; border-radius: .6rem; display: flex; align-items: center; padding: 0 .7rem; white-space: nowrap; font-family: var(--display); font-size: 1.15rem; letter-spacing: .02em; }
+  .bars .before { background: #4A3540; width: 100%; }
+  .bars .after { background: var(--butter); color: var(--ink); width: max-content; }
+
+  ol.steps { list-style: none; counter-reset: s; }
+  ol.steps li { counter-increment: s; position: relative; padding: 0 0 .75rem 2.1rem; font-size: .95rem; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 0; top: .1em; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: var(--pink); color: var(--ink); font-size: .8rem; font-weight: 600; text-align: center; line-height: 1.45rem; }
+
+  /* ---------- 案例现场 ---------- */
+  .proof { max-width: 66rem; margin: 4rem auto 0; scroll-margin-top: 2rem; }
+  .proof h3 { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 600; }
+  .proof > p { margin-top: .5rem; opacity: .75; font-size: .95rem; }
+  .proof-grid { margin-top: 1.5rem; display: grid; gap: 1.25rem; align-items: start; }
+  @media (min-width: 860px) { .proof-grid { gap: 2rem; } }
+  .proof figure { margin: 0; }
+  .proof figure a { display: block; border-radius: 1.1rem; overflow: hidden; border: 1px solid rgba(235,221,226,.25); }
+  .proof figure img { display: block; width: 100%; height: auto; }
+  .proof .ch-shot a { max-width: 15rem; }
+  @media (min-width: 520px) {
+    .proof .ch-shot { display: flex; align-items: center; gap: 1.75rem; }
+    .proof .ch-shot a { flex: none; width: 15rem; }
+    .proof .ch-shot figcaption { margin-top: 0; max-width: 22rem; font-size: 1rem; }
+  }
+  .proof figcaption { margin-top: .7rem; font-size: .9rem; line-height: 1.75; opacity: .85; }
+  .proof figcaption b { color: var(--pink); font-weight: 600; }
+  .proof-group { margin-top: 2.5rem; scroll-margin-top: 2rem; }
+  .proof-group h4 { font-size: 1.1rem; font-weight: 600; display: flex; align-items: center; gap: .6rem; }
+  .proof-group h4 span { font-family: var(--display); font-weight: 400; color: var(--pink); font-size: 1.4rem; }
+  .proof-stack { margin-top: 1.25rem; display: grid; gap: 1.5rem; }
+  .proof .table-shot { max-width: 44rem; }
+  .proof .table-shot a { background: #fff; padding: .9rem 1rem; }
+  .card .more { display: inline-block; margin-top: .2rem; font-size: .9rem; color: var(--pink); }
+
+  /* ---------- 联系 ---------- */
+  .contact { padding: 6rem 1.5rem 4rem; text-align: center; }
+  .contact h2 { font-size: clamp(3.5rem, 13vw, 10rem); }
+  .contact p { margin: 1.5rem auto 2.25rem; max-width: 30rem; opacity: .85; }
+  .contact .mail { display: block; margin-top: 1.25rem; font-size: .95rem; opacity: .75; }
+
+  /* ================= 层次：一层层叠上来的纸张 ================= */
+  :root { --sheet-r: 2.5rem; --lift: 0 -28px 60px -22px rgba(0,0,0,.7); --s1: #1E1419; --s2: #291C22; --card: #36272E; }
+  @media (min-width: 768px) { :root { --sheet-r: 3.75rem; } }
+  .about, .edu, .skills, .cases, .contact { position: relative; border-radius: var(--sheet-r) var(--sheet-r) 0 0; box-shadow: var(--lift); }
+  .about { background: var(--s1); z-index: 2; margin-top: -2rem; padding-top: 6rem; padding-bottom: 10rem; }
+  .edu { background: var(--s2); z-index: 3; margin-top: -3rem; padding-top: 6rem; }
+  .path { background: var(--s2); position: relative; z-index: 3; padding-bottom: 12rem; }
+  .skills { z-index: 4; margin-top: -3rem; padding-bottom: 11rem; }
+  .cases { z-index: 5; padding-bottom: 9rem; }
+  .contact {
+    z-index: 6; margin-top: -3rem; padding: 8rem 1.5rem 7rem; color: #fff;
+    background: linear-gradient(180deg, #9B2038 0%, #C0293F 45%, #D9566F 100%);
+  }
+  .contact h2.grad { background: none; -webkit-text-fill-color: var(--butter); color: var(--butter); }
+  .contact p { opacity: .95; max-width: 36rem; }
+  .contact .contact-btn { background: var(--butter); color: var(--ink); box-shadow: 0 10px 30px -10px rgba(60,0,15,.6); outline-color: rgba(32,20,26,.25); }
+  .contact .ghost-btn { color: #fff; border-color: rgba(255,255,255,.8); }
+  .contact .ghost-btn:hover { background: rgba(255,255,255,.14); }
+  .contact .mail { opacity: .9; }
+
+  /* 卡片从背景里浮起来 */
+  .edu-card, .tl-card { background: var(--card); border-color: rgba(235,221,226,.16); box-shadow: 0 26px 50px -22px rgba(0,0,0,.75); }
+  .timeline .dot { background: var(--s2); }
+  .card { box-shadow: 0 -12px 40px -14px rgba(0,0,0,.8); }
+
+  /* 全身照后面错位的玫瑰色背板 */
+  .about-photo { position: relative; overflow: visible; isolation: isolate; }
+  .about-photo img { border-radius: 10rem 10rem 1.5rem 1.5rem; }
+  .about-photo::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 10rem 10rem 1.5rem 1.5rem;
+    transform: translate(1.1rem, 1.1rem); background: linear-gradient(160deg, var(--rose), var(--pink));
+  }
+
+  /* ---------- 语言切换 ---------- */
+  .nav { align-items: center; }
+  .lang-btn {
+    font: inherit; font-weight: 600; letter-spacing: .08em; font-size: clamp(.8rem, 1.3vw, 1rem);
+    color: var(--night); background: var(--butter); border: 0; border-radius: 999px; padding: .3rem .8rem; cursor: pointer;
+  }
+  .lang-btn:hover { background: #fff; }
+  html[lang="en"] body { font-family: "Helvetica Neue", Arial, var(--sans); }
+  html[lang="en"] .nav a { letter-spacing: .04em; }
+  html[lang="en"] .reveal { font-size: clamp(1.05rem, 1.8vw, 1.3rem); line-height: 1.75; }
+  @media (max-width: 480px) {
+    html[lang="en"] .hero-bottom { flex-direction: column; align-items: flex-start; gap: 1.1rem; }
+    html[lang="en"] .hero-bottom p { max-width: none; }
+  }
+
+  /* ---------- 操作痕迹弹窗 ---------- */
+  .card .trace-btn {
+    font: inherit; font-size: .88rem; font-weight: 500; color: var(--pink); background: none; cursor: pointer;
+    border: 1px solid rgba(243,166,181,.6); border-radius: 999px; padding: .35rem .95rem; margin-top: .3rem; align-self: flex-start;
+    transition: background .2s;
+  }
+  .card .trace-btn:hover { background: rgba(243,166,181,.14); }
+  .trace-dialog.proof {
+    width: min(70rem, 94vw); max-width: none; max-height: 90vh; margin: auto; overflow: auto;
+    padding: clamp(1.25rem, 3vw, 2.25rem); color: var(--mist); background: #22171C;
+    border: 1px solid rgba(235,221,226,.22); border-radius: 1.75rem; box-shadow: 0 30px 80px rgba(0,0,0,.6);
+  }
+  .trace-dialog::backdrop { background: rgba(10,6,8,.72); backdrop-filter: blur(4px); }
+  .trace-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .trace-head h3 { font-size: clamp(1.25rem, 2.6vw, 1.75rem); font-weight: 600; display: flex; align-items: center; gap: .6rem; }
+  .trace-head h3 span { font-family: var(--display); font-weight: 400; color: var(--pink); font-size: 1.35em; }
+  .trace-close {
+    font: inherit; font-size: .9rem; font-weight: 600; color: var(--night); background: var(--butter);
+    border: 0; border-radius: 999px; padding: .45rem 1.1rem; cursor: pointer; flex: none;
+  }
+  .trace-close:hover { background: #fff; }
+  .trace-note { margin-top: .6rem; font-size: .88rem; opacity: .7; }
+  .trace-dialog .proof-grid, .trace-dialog .proof-stack { margin-top: 1.5rem; }
+</style>
+</head>
+<body>
+<main>
+
+  <!-- ===== 首屏 ===== -->
+  <section class="hero" id="top">
+    <nav class="nav in" style="--y:-16px" aria-label="页面导航">
+      <a href="#about" data-i18n="t0">关于</a><a href="#skills" data-i18n="t1">能力</a><a href="#cases" data-i18n="t2">案例</a><a href="assets/zhaoziyan-resume.pdf" target="_blank" rel="noopener" data-i18n="t3">简历</a><a href="#contact" data-i18n="t4">联系</a><button class="lang-btn" id="langBtn" type="button" aria-label="Switch to English">EN</button>
+    </nav>
+    <h1 class="display grad in" style="--d:.15s;--y:40px">Hi, i&rsquo;m <br class="m-br">ziyan</h1>
+
+    <div class="portrait-wrap" id="portraitWrap">
+      <div class="portrait-inner in" style="--d:.6s">
+        <img id="faceFallback" src="assets/portrait-ai.webp" alt="赵籽言的 AI 插画形象" width="900" height="900">
+        <canvas id="faceGl" aria-hidden="true"></canvas>
+        <span class="drag-hint" id="dragHint" aria-hidden="true" data-i18n="t5">按住我拖一拖</span>
+      </div>
+    </div>
+
+    <div class="hero-bottom">
+      <p class="in" style="--d:.35s" data-i18n="t6">把用户说的话，<br>整理成团队能执行的事。<small>2027 届英语笔译硕士</small></p>
+      <a class="contact-btn in" style="--d:.5s" href="mailto:zhaoziyan@sxnu.edu.cn" data-i18n="t7">联系我</a>
+    </div>
+  </section>
+
+  <!-- ===== 成果滚动带 ===== -->
+  <section class="marquee" aria-label="成果关键词" id="marquee">
+    <div class="row" data-dir="1">
+      <div class="tile t1"><b>4</b><span data-i18n="t8">从 0 建立的海外 Discord 社群</span></div>
+      <div class="tile t3"><b>176s → 6s</b><span data-i18n="t9">核心渠道首字响应时间中位数</span></div>
+      <div class="tile t4"><b>6</b><span data-i18n="t10">用 Claude Code 写的 Python 排查脚本</span></div>
+      <div class="tile t2"><b>TEM-8</b><span data-i18n="t11">英语专业八级</span></div>
+      <div class="tile t1"><b data-i18n="t12">1 天</b><span data-i18n="t13">定位并恢复全员飞书登录</span></div>
+      <div class="tile t4"><b>SOP</b><span data-i18n="t14">把做过的事写成别人能接手的文档</span></div>
+    </div>
+    <div class="row" data-dir="-1">
+      <div class="tile t2"><b>70</b><span data-i18n="t15">最大的社群约 70 人</span></div>
+      <div class="tile t4"><b>10+</b><span data-i18n="t16">沉淀的问题处理案例</span></div>
+      <div class="tile t3"><b data-i18n="t17">25 单/月</b><span data-i18n="t18">外贸实习独立跟进的出口订单</span></div>
+      <div class="tile t1"><b data-i18n="t19">5 场</b><span data-i18n="t20">统筹的研究生大型活动</span></div>
+      <div class="tile t4"><b data-i18n="t21">中 / 英</b><span data-i18n="t22">和海内外用户、客户直接沟通</span></div>
+      <div class="tile t2"><b>AI</b><span data-i18n="t23">用 AI 工具把重复工作自动化</span></div>
+    </div>
+  </section>
+
+  <!-- ===== 关于我 ===== -->
+  <section class="about" id="about">
+    <h2 class="display grad">About me</h2>
+    <div class="about-body">
+      <div class="about-photo"><img src="assets/fullbody.jpg" alt="赵籽言在花墙前" width="520" height="1056" loading="lazy"></div>
+      <div>
+        <p class="reveal" id="reveal">我是赵籽言，有 1 年多 AI 方向的运营实习经验，做过三类产品：AI 有声书的内容上线与质检、科研平台的海内外用户社群运营与产品体验走查、大模型 API 平台的渠道与成本运营。我擅长从用户反馈和数据中定位问题，推动研发落地；日常也会借助 Claude Code 写脚本，把重复的流程变快。</p>
+        <div class="about-cta btn-row"><a class="contact-btn" href="mailto:zhaoziyan@sxnu.edu.cn" data-i18n="t7">联系我</a><a class="ghost-btn" href="assets/zhaoziyan-resume.pdf" target="_blank" rel="noopener" data-i18n="t24">查看简历</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 学习坐标 ===== -->
+  <section class="edu" id="education">
+    <div class="sec-head">
+      <h2 class="display grad">Education</h2>
+      <p data-i18n="t25">本科学商务英语，硕士读英语笔译。做翻译时，我每天都在琢磨同一个问题：怎么让对方真正听懂。后来做运营才发现，要解决的还是这个问题。</p>
+    </div>
+    <div class="edu-grid">
+      <article class="edu-card">
+        <div class="edu-cover c1" role="img" aria-label="郑州师范学院校园，湖面倒映着晚霞">
+          <div class="top"><span class="idx">1</span><span>2020.09 – 2024.07</span></div>
+          <div class="en">Zhengzhou<br>Normal University</div>
+        </div>
+        <div class="edu-info">
+          <div class="pills"><span class="on" data-i18n="t26">本科</span><span data-i18n="t27">已毕业</span></div>
+          <h3 data-i18n="t31">商务英语</h3>
+          <p class="school" data-i18n="t33">郑州师范学院</p>
+          <p class="focus" data-i18n="t35">主修：外贸单证、跨文化交际、商务交流及写作、商务翻译</p>
+          <p class="take" data-i18n="t36">在校担任学生处学籍助理，梳理学籍变更流程、逐份核对材料。商务英语也是我后来去外贸公司实习的起点。</p>
+        </div>
+      </article>
+      <article class="edu-card">
+        <div class="edu-cover c2" role="img" aria-label="山西师范大学校门">
+          <div class="top"><span class="idx">2</span><span>2024.09 – 2027.07</span></div>
+          <div class="en">Shanxi<br>Normal University</div>
+        </div>
+        <div class="edu-info">
+          <div class="pills"><span class="on" data-i18n="t28">硕士</span><span data-i18n="t29">在读</span><span data-i18n="t30">英语专八</span></div>
+          <h3 data-i18n="t32">英语笔译</h3>
+          <p class="school" data-i18n="t34">山西师范大学</p>
+          <p class="focus" data-i18n="t37">主修：计算机辅助翻译、高级汉英口笔译、第二外语（日语）</p>
+          <p class="take" data-i18n="t38">担任研究生学生会干事，统筹 5 场大型研究生活动的设备和人员，处理现场突发问题。</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== 一段一段走过来的路 ===== -->
+  <section class="path" id="path">
+    <div class="path-grid">
+      <div class="path-intro">
+        <h2 data-i18n="t39">我是从语言，<br>一步步走到产品的。</h2>
+        <p data-i18n="t40">第一份实习在外贸公司，和海外客户、货代、报关行打交道；后来进入 AI 公司，从标注和质检做起，再到用户运营和平台运营。每一段都补上了一块能力：沟通、判断质量、定位问题、推动落地。</p>
+      </div>
+      <ol class="timeline">
+        <li><span class="dot" aria-hidden="true">1</span>
+          <div class="tl-card">
+            <div class="meta"><span>2024.01 – 2024.09</span><span data-i18n="t41">外贸</span></div>
+            <h3 data-i18n="t42">河南得锡化工</h3><p class="role" data-i18n="t43">外贸单证实习生</p>
+            <p data-i18n="t44">第一次直接和海外客户打交道：独立跟进出口订单，月均约 25 单，协调货代、报关行和财务，把货按时送出去。</p>
+            <div class="pills"><span data-i18n="t45">订单全流程</span><span data-i18n="t46">多方协调</span><span data-i18n="t47">英文邮件</span></div>
+          </div></li>
+        <li><span class="dot" aria-hidden="true">2</span>
+          <div class="tl-card">
+            <div class="meta"><span>2025.07 – 2026.07</span><span data-i18n="t48">AI 内容与数据</span></div>
+            <h3 data-i18n="t49">ThinRedLine 细红线</h3><p class="role" data-i18n="t50">AI 数据处理与产品运营实习生</p>
+            <p data-i18n="t51">第一次走进 AI 产品：从标注和评测 AI 输出，到负责有声书的内容上线和质检，也做过海外竞品分析。</p>
+            <div class="pills"><span data-i18n="t52">数据标注</span><span data-i18n="t53">内容质检</span><span data-i18n="t54">竞品分析</span></div>
+          </div></li>
+        <li><span class="dot" aria-hidden="true">3</span>
+          <div class="tl-card">
+            <div class="meta"><span data-i18n="t55">2026.07 – 至今</span><span data-i18n="t56">产品运营</span></div>
+            <h3 data-i18n="t57">Apex Intelligence 超衍智能</h3><p class="role" data-i18n="t58">产品运营实习生</p>
+            <p data-i18n="t59">从用户走到平台：从 0 建立海外社群、收集反馈，也开始定位线上问题、用 AI 写脚本、把经验沉淀成 SOP。</p>
+            <div class="pills"><span data-i18n="t60">社群运营</span><span data-i18n="t61">问题定位</span><span data-i18n="t62">AI 工作流</span></div>
+          </div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== 我能做什么 ===== -->
+  <section class="skills" id="skills">
+    <h2 class="display">What i do</h2>
+    <p class="sec-lede" data-i18n="t63">我能做的五件事。每一项都在下面的案例里有一个真实的例子。</p>
+    <ul class="skill-list">
+      <li><span class="n">01</span><div><h3 data-i18n="t64">海内外用户与社群运营</h3><p data-i18n="t65">能从 0 搭建用户社群，用中英文和海内外用户直接沟通，把用户的原话整理成团队用得上的需求，并跟到上线。</p><a class="proof-link" href="#case-1" data-i18n="t74">见案例 01</a></div></li>
+      <li><span class="n">02</span><div><h3 data-i18n="t66">问题定位与推动</h3><p data-i18n="t67">用户反馈“慢”或“报错”时，能把问题拆开分段测量，找到根因和责任方，再带着证据推动研发和供应商修复。</p><a class="proof-link" href="#case-2" data-i18n="t75">见案例 02</a></div></li>
+      <li><span class="n">03</span><div><h3 data-i18n="t68">项目推进与风险控制</h3><p data-i18n="t69">牵涉多方的改动，先排好顺序、列清影响和回滚方式，再协调相关的人推进，验证通过才收尾。</p><a class="proof-link" href="#case-3" data-i18n="t76">见案例 03</a></div></li>
+      <li><span class="n">04</span><div><h3 data-i18n="t70">AI 工作流提效</h3><p data-i18n="t71">用 Claude Code 把重复的查询和统计写成脚本，并给 AI 定好规则：它负责查和算，我负责判断和把关。</p><a class="proof-link" href="#case-4" data-i18n="t77">见案例 04</a></div></li>
+      <li><span class="n">05</span><div><h3 data-i18n="t72">内容与质量把控</h3><p data-i18n="t73">能按维度逐项检查内容质量，把反复出现的问题归类，推动从源头改进，而不是一条条返工。</p><a class="proof-link" href="#case-5" data-i18n="t78">见案例 05</a></div></li>
+    </ul>
+  </section>
+
+  <!-- ===== 案例 ===== -->
+  <section class="cases" id="cases">
+    <h2 class="display grad">Cases</h2>
+    <p class="sec-lede" data-i18n="t79">每个案例对应上面的一项能力：当时遇到了什么，我怎么做，结果如何。</p>
+    <div class="stack" id="stack">
+
+      <div class="slot"><article class="card" id="case-1" style="--i:0">
+        <div class="card-head"><span class="n">01</span><div><span class="tag" data-i18n="t80">验证能力 01 · 海内外用户与社群运营</span><h3 data-i18n="t88">从 0 建立海外 Discord 社群</h3></div></div>
+        <div class="card-body">
+          <dl>
+            <div><dt data-i18n="t85">场景</dt><dd data-i18n="t89">产品面向海内外用户，需要一个能直接和用户对话、收集反馈的地方。</dd></div>
+            <div><dt data-i18n="t86">我做了什么</dt><dd data-i18n="t90">先后建立 4 个 Discord 社群并维护国内微信用户群；按用户的使用路径规划频道，用英文写公告、日常答疑，把有效反馈整理后同步研发，跟到上线。</dd></div>
+            <div><dt data-i18n="t87">结果</dt><dd data-i18n="t91">最大的社群约 <span class="hl">70 人</span>；发布更新时互动最活跃，于是把更新说明固定为社群的内容节点。</dd></div>
+          </dl>
+          <div class="visual">
+            <p class="cap" data-i18n="t92">反馈处理流程</p>
+            <ol class="chips"><li data-i18n="t93">收集</li><li class="sep" aria-hidden="true">›</li><li data-i18n="t94">筛选</li><li class="sep" aria-hidden="true">›</li><li data-i18n="t95">同步研发</li><li class="sep" aria-hidden="true">›</li><li data-i18n="t96">跟进上线</li></ol>
+            <button class="more trace-btn" type="button" data-trace="trace-community" data-i18n="u1">查看操作痕迹</button>
+          </div>
+        </div>
+      </article></div>
+
+      <div class="slot"><article class="card" id="case-2" style="--i:1">
+        <div class="card-head"><span class="n">02</span><div><span class="tag" data-i18n="t81">验证能力 02 · 问题定位与推动</span><h3 data-i18n="t98">核心渠道响应慢的定位与优化</h3></div></div>
+        <div class="card-body">
+          <dl>
+            <div><dt data-i18n="t85">场景</dt><dd data-i18n="t99">公司大模型 API 平台的一条核心渠道响应特别慢，用户要等很久才看到第一个字。</dd></div>
+            <div><dt data-i18n="t86">我做了什么</dt><dd data-i18n="t100">从使用日志逐条看首字时间和耗时，把一次请求拆成几段分别测量，发现时间耗在跨境链路的连接复用上；整理证据，和供应商、研发一起调整传输协议，再用同样的方法复测。</dd></div>
+            <div><dt data-i18n="t87">结果</dt><dd data-i18n="t101">首字响应时间中位数从高峰时的 <span class="hl">176 秒降到约 6 秒</span>。</dd></div>
+          </dl>
+          <div class="visual bars" role="img" aria-label="首字响应时间中位数从 176 秒降到约 6 秒">
+            <p class="cap" data-i18n="t102">首字响应时间中位数</p>
+            <div class="bar-row"><span data-i18n="t103">优化前</span><div class="bar before" data-i18n="t105">176 秒</div></div>
+            <div class="bar-row"><span data-i18n="t104">优化后</span><div class="bar after" data-i18n="t106">约 6 秒</div></div>
+            <button class="more trace-btn" type="button" data-trace="trace-latency" data-i18n="u1">查看操作痕迹</button>
+          </div>
+        </div>
+      </article></div>
+
+      <div class="slot"><article class="card" id="case-3" style="--i:2">
+        <div class="card-head"><span class="n">03</span><div><span class="tag" data-i18n="t82">验证能力 03 · 项目推进与风险控制</span><h3 data-i18n="t108">企业飞书登录迁移</h3></div></div>
+        <div class="card-body">
+          <dl>
+            <div><dt data-i18n="t85">场景</dt><dd data-i18n="t109">公司后台的飞书登录无法使用：旧域名被拦截，而飞书应用只登记了旧域名的回调地址。</dd></div>
+            <div><dt data-i18n="t86">我做了什么</dt><dd data-i18n="t110">定位原因、制定迁移方案；找到应用开发者获得协作者权限，按“先加新回调、再改服务器地址、旧回调先保留”的顺序自己完成配置。</dd></div>
+            <div><dt data-i18n="t87">结果</dt><dd data-i18n="t111">当天恢复了<span class="hl">全员飞书登录</span>；每一步改动前都列清了影响和回滚方式。</dd></div>
+          </dl>
+          <div class="visual">
+            <p class="cap" data-i18n="t112">推进顺序</p>
+            <ol class="steps">
+              <li data-i18n="t113">定位：回调地址与实际域名不一致</li>
+              <li data-i18n="t114">定方案：先加新回调，再改服务器地址，旧回调先保留</li>
+              <li data-i18n="t115">协调：申请成为飞书应用协作者</li>
+              <li data-i18n="t116">验证：实际登录成功后再清理旧回调</li>
+            </ol>
+          </div>
+        </div>
+      </article></div>
+
+      <div class="slot"><article class="card" id="case-4" style="--i:3">
+        <div class="card-head"><span class="n">04</span><div><span class="tag" data-i18n="t83">验证能力 04 · AI 工作流提效</span><h3 data-i18n="t117">用 Claude Code 把日常查询自动化</h3></div></div>
+        <div class="card-body">
+          <dl>
+            <div><dt data-i18n="t85">场景</dt><dd data-i18n="t118">统计用量、查日志、测延迟这类事几乎每天都要做，原来要逐条导出、再用 Excel 汇总。</dd></div>
+            <div><dt data-i18n="t86">我做了什么</dt><dd data-i18n="t119">用 Claude Code 写了 6 个 Python 脚本：查消费日志、统计用量与成本、对比缓存命中、分段测量延迟；再把系统结构和排查方法写成文档，给 AI 定下“默认只读、改配置先确认、凭证不外泄”的规则。</dd></div>
+            <div><dt data-i18n="t87">结果</dt><dd data-i18n="t120">统计类需求<span class="hl">运行一次就出结果</span>；案例 02、03 的排查，也是用这套“AI 查证据、我来判断”的方式完成的。</dd></div>
+          </dl>
+          <div class="visual">
+            <p class="cap" data-i18n="t121">AI 负责查和算，我负责判断和把关</p>
+            <ul class="chips soft"><li data-i18n="t122">只读查询</li><li data-i18n="t123">交叉比对</li><li data-i18n="t124">给出证据</li><li data-i18n="t125">人工确认</li><li data-i18n="t126">执行与验证</li></ul>
+            <p class="cap" data-i18n="t127">这个网页也是我用 Claude Code 搭建的。</p>
+          </div>
+        </div>
+      </article></div>
+
+      <div class="slot"><article class="card" id="case-5" style="--i:4">
+        <div class="card-head"><span class="n">05</span><div><span class="tag" data-i18n="t84">验证能力 05 · 内容与质量把控</span><h3 data-i18n="t128">AI 有声书的内容质检</h3></div></div>
+        <div class="card-body">
+          <dl>
+            <div><dt data-i18n="t85">场景</dt><dd data-i18n="t129">一款 AI 有声书 App，我负责书籍上架全流程，也是内容上线前的最后一道检查。</dd></div>
+            <div><dt data-i18n="t86">我做了什么</dt><dd data-i18n="t130">从文稿、音频、配乐、摘要与目录多维度逐项核对，拦截不合格内容；把反复出现的问题归类，反馈给产品和研发。</dd></div>
+            <div><dt data-i18n="t87">结果</dt><dd data-i18n="t131">不合格内容在上线前被拦下；高频问题推动了生成链路和审核标准的优化，修复从“改一本书”变成了<span class="hl">“改一类问题”</span>。</dd></div>
+          </dl>
+          <div class="visual">
+            <p class="cap" data-i18n="t132">常见问题分类</p>
+            <ul class="chips"><li data-i18n="t133">语音异常</li><li data-i18n="t134">目录错位</li><li data-i18n="t135">摘要缺失</li><li data-i18n="t136">配乐不适配</li></ul>
+            <button class="more trace-btn" type="button" data-trace="trace-quality" data-i18n="u1">查看操作痕迹</button>
+          </div>
+        </div>
+      </article></div>
+
+    </div>
+
+  </section>
+
+  <!-- ===== 联系 ===== -->
+  <section class="contact" id="contact">
+    <h2 class="display grad">Let&rsquo;s talk</h2>
+    <p data-i18n="t148">如果你在找一个能和用户打交道、也能把问题推到落地的人，欢迎联系我。</p>
+    <div class="btn-row" style="justify-content:center">
+      <a class="contact-btn" href="mailto:zhaoziyan@sxnu.edu.cn" data-i18n="t149">发邮件给我</a>
+      <a class="ghost-btn" href="assets/zhaoziyan-resume.pdf" download="赵籽言-简历.pdf" data-i18n="t150">下载简历 PDF</a>
+    </div>
+    <a class="mail" href="mailto:zhaoziyan@sxnu.edu.cn">zhaoziyan@sxnu.edu.cn</a>
+  </section>
+  <dialog class="trace-dialog proof" id="trace-community" aria-labelledby="trace-community-title">
+    <div class="trace-head">
+      <h3 id="trace-community-title" data-i18n="t140"><span>01</span>ASI-Bench 海外社群</h3>
+      <button class="trace-close" type="button" data-i18n="u3">关闭</button>
+    </div>
+    <p class="trace-note" data-i18n="u2">截图里涉及他人和公司经营的信息都已去掉或打码，点图片可以看原图。</p>
+        <div class="proof-grid">
+          <figure class="ch-shot">
+            <a href="assets/discord-channels.webp" target="_blank" rel="noopener"><img src="assets/discord-channels.webp" alt="ASI-Bench Community 的频道列表，分为 START HERE、USE ASI-BENCH、CONTRIBUTE、COMMUNITY、STAFF 五个分区" width="392" height="773" loading="lazy"></a>
+            <figcaption data-i18n="t143"><b>频道结构</b>：按用户的使用路径分区，从入门、使用、贡献到交流，另设内部频道。</figcaption>
+          </figure>
+          <figure>
+            <a href="assets/discord-announce.webp" target="_blank" rel="noopener"><img src="assets/discord-announce.webp" alt="我写的英文公告 Quick task review update：说明投稿增多、审核一般在 5 天内回复，以及去哪里看进展" width="1133" height="302" loading="lazy"></a>
+            <figcaption data-i18n="t144"><b>我写的审核进度公告</b>：用户投稿变多、审核开始排队时，先说明情况，给出“5 天内回复”的预期，再告诉大家去哪里看进展、没收到回复时怎么找我们。</figcaption>
+          </figure>
+        </div>
+  </dialog>
+
+  <dialog class="trace-dialog proof" id="trace-latency" aria-labelledby="trace-latency-title">
+    <div class="trace-head">
+      <h3 id="trace-latency-title" data-i18n="t141"><span>02</span>渠道响应慢的定位</h3>
+      <button class="trace-close" type="button" data-i18n="u3">关闭</button>
+    </div>
+    <p class="trace-note" data-i18n="u2">截图里涉及他人和公司经营的信息都已去掉或打码，点图片可以看原图。</p>
+        <div class="proof-stack">
+          <figure>
+            <a href="assets/case02-logs.webp" target="_blank" rel="noopener"><img src="assets/case02-logs.webp" alt="Apex 后台使用日志，每条请求显示模型、Tokens、首字时间和总耗时；用户、令牌、费用等信息已打码" width="1400" height="791" loading="lazy"></a>
+            <figcaption data-i18n="t145"><b>从使用日志找线索</b>：逐条看每个请求的首字时间和总耗时，先确认慢在哪些渠道、哪类请求上。用户、令牌、费用和计费信息已打码。</figcaption>
+          </figure>
+          <figure class="table-shot">
+            <a href="assets/case02-latency.webp" target="_blank" rel="noopener"><img src="assets/case02-latency.webp" alt="改动前后各渠道首字时间对比表，渠道 39 从 53 秒 / 502 秒降到 6.4 秒 / 16 秒" width="987" height="294" loading="lazy"></a>
+            <figcaption data-i18n="t146"><b>改动后的复测</b>：用 Claude Code 按请求开始时间把改动前后分开统计（p50 / p90）。卡片里的 176 秒是改动前高峰时段的中位数，这张表统计的是改动前后一整段时间，所以数字不同。</figcaption>
+          </figure>
+        </div>
+  </dialog>
+
+  <dialog class="trace-dialog proof" id="trace-quality" aria-labelledby="trace-quality-title">
+    <div class="trace-head">
+      <h3 id="trace-quality-title" data-i18n="t142"><span>05</span>AI 有声书的内容质检</h3>
+      <button class="trace-close" type="button" data-i18n="u3">关闭</button>
+    </div>
+    <p class="trace-note" data-i18n="u2">截图里涉及他人和公司经营的信息都已去掉或打码，点图片可以看原图。</p>
+        <div class="proof-stack">
+          <figure>
+            <a href="assets/case05-backend.webp" target="_blank" rel="noopener"><img src="assets/case05-backend.webp" alt="书评自动生成系统的任务管理页：按初审、终审状态筛选，每本书显示讲书稿、音频、BGM、成品四个阶段的状态和评估结果，可以初审不通过、初审打回或通过终审" width="1500" height="757" loading="lazy"></a>
+            <figcaption data-i18n="t147"><b>内容生产后台</b>：每本书都要经过讲书稿、音频、BGM、成品四个阶段，每个阶段有状态，成稿还有按内容安全、覆盖度、叙事质量等维度给出的评估结果。我在这里逐本审核，决定打回、不通过，或者提交终审。</figcaption>
+          </figure>
+        </div>
+  </dialog>
+</main>
+
+<script>
+/* ===== 滚动带、逐字点亮、层叠卡片 ===== */
+(() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  // 成果滚动带：每行复制三份，随页面滚动左右移动
+  const marquee = document.getElementById('marquee');
+  const rows = [...marquee.querySelectorAll('.row')];
+  rows.forEach(r => { const html = r.innerHTML; r.innerHTML = html + html + html; r.querySelectorAll('.tile').forEach((t, i) => { if (i >= r.children.length / 3) t.setAttribute('aria-hidden', 'true'); }); });
+
+  // 逐字点亮
+  const reveal = document.getElementById('reveal');
+  let chars = [];
+  function setRevealText(text) {
+    reveal.setAttribute('aria-label', text);
+    reveal.innerHTML = [...text].map(ch => `<span class="c" aria-hidden="true">${ch}</span>`).join('');
+    chars = [...reveal.querySelectorAll('.c')];
+    if (reduced) chars.forEach(c => c.style.opacity = 1);
+  }
+  setRevealText(reveal.textContent);
+  window.__setRevealText = (t) => { setRevealText(t); if (!reduced) onScroll(); };
+
+  // 首屏景深：大标题比页面滚得慢并渐隐，头像略快，形成前后层次
+  const heroTitle = document.querySelector('.hero h1');
+  const heroPortrait = document.getElementById('portraitWrap');
+  // 入场动画结束后移除动画类，否则动画的最终状态会盖住滚动时的位移和透明度
+  heroTitle.addEventListener('animationend', () => heroTitle.classList.remove('in'), {once: true});
+
+  // 层叠卡片
+  const cards = [...document.querySelectorAll('.card')];
+  const stack = document.getElementById('stack');
+
+  let ticking = false;
+  function update() {
+    ticking = false;
+    const vh = innerHeight;
+
+    const y = scrollY;
+    if (y < vh * 1.3) {
+      heroTitle.style.translate = `0 ${y * 0.38}px`;
+      heroTitle.style.opacity = Math.max(0, 1 - y / (vh * 0.75));
+      heroPortrait.style.translate = `0 ${-y * 0.1}px`;
+    }
+
+    const mt = marquee.getBoundingClientRect().top + scrollY;
+    const off = (scrollY - mt + vh) * 0.3;
+    rows.forEach(r => { const d = +r.dataset.dir, third = r.scrollWidth / 3; r.style.transform = `translateX(${d > 0 ? off - third : -off - third}px)`; });
+
+    const rb = reveal.getBoundingClientRect();
+    const start = vh * 0.8, end = vh * 0.2;
+    const p = clamp((start - rb.top) / ((start - end) + rb.height), 0, 1);
+    const lit = p * chars.length;
+    chars.forEach((c, i) => { c.style.opacity = clamp(0.18 + (lit - i) * 0.82, 0.18, 1); });
+
+    // 每张卡片被后面的卡片盖上时，按比例缩到 target（越早的卡片缩得越多）
+    if (flat) return;
+    const sb = stack.getBoundingClientRect();
+    const total = cards.length;
+    cards.forEach((card, i) => {
+      const later = total - 1 - i;
+      if (!later) { card.style.transform = ''; return; }
+      const target = 1 - later * 0.03;
+      const prog = clamp((-sb.top - i * slotH) / (later * slotH), 0, 1);
+      card.style.transform = `scale(${1 - prog * (1 - target)})`;
+    });
+  }
+  // 卡片能完整放进一屏时才层叠，否则按普通顺序排列，避免内容被下一张盖住
+  let flat = false, slotH = 0;
+  function layout() {
+    stack.classList.remove('flat');
+    cards.forEach(c => c.style.marginBottom = '');
+    const vh = innerHeight, tallest = Math.max(...cards.map(c => c.offsetHeight));
+    // 每张卡片停在自己的位置（越往后越低）时都要能完整放进一屏
+    const need = Math.max(...cards.map(c => c.offsetHeight + (parseFloat(getComputedStyle(c).top) || 0)));
+    flat = reduced || need + 24 > vh;
+    if (flat) { stack.classList.add('flat'); return; }
+    const gap = vh * 0.45; slotH = tallest + gap;
+    cards.forEach((c, i) => { if (i < cards.length - 1) c.style.marginBottom = (gap + tallest - c.offsetHeight) + 'px'; });
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  layout();
+  addEventListener('resize', () => { layout(); onScroll(); });
+  window.__relayout = () => { layout(); onScroll(); };
+  if (reduced) { chars.forEach(c => c.style.opacity = 1); }
+  else { addEventListener('scroll', onScroll, {passive: true}); update(); }
+})();
+</script>
+
+<script>
+/* ===== 可拖拽的头像 =====
+   参考“living portrait”的软布做法，只用一张照片：
+   照片贴在一张会弹的网格上，按住可以像面团一样拉伸，松手后回弹。
+   网格每帧都会被重新排好顺序，保证不会折叠；物理按固定 1/240 秒步长计算。 */
+(() => {
+  const wrap = document.getElementById('portraitWrap'), canvas = document.getElementById('faceGl');
+  const fallback = document.getElementById('faceFallback'), hint = document.getElementById('dragHint');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { hint.remove(); return; }
+  const gl = canvas.getContext('webgl', {alpha: true, premultipliedAlpha: true, antialias: true});
+  if (!gl) { hint.remove(); return; }
+
+  const OVER = 1.7, N = 64, M = N + 1, SPAN = OVER / N, ORIGIN = .5 - OVER / 2;
+  const WOBBLE = 2.3 * 2 * Math.PI, REACH = .085 / SPAN, C = REACH * WOBBLE, GAMMA = 2 * .14 * WOBBLE, NU = .2 * C;
+
+  const VS = `attribute vec2 a, d; attribute float s; varying vec2 vUv; varying float vS;
+    uniform vec2 lean; uniform float overS;
+    void main(){ vUv = a; vS = s; vec2 p = a + d + lean; gl_Position = vec4(vec2(p.x-.5, .5-p.y)*2./overS, 0., 1.); }`;
+  const FS = `precision highp float; varying vec2 vUv; varying float vS; uniform sampler2D face;
+    void main(){
+      if(vUv.x<0.||vUv.y<0.||vUv.x>1.||vUv.y>1.){ gl_FragColor = vec4(0.); return; }
+      vec4 c = texture2D(face, vUv);
+      if(c.a<.004){ gl_FragColor = vec4(0.); return; }
+      gl_FragColor = vec4(c.rgb*vS, c.a);
+    }`;
+  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
+  const pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS));
+  gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { hint.remove(); return; }
+  gl.useProgram(pr);
+  const uLean = gl.getUniformLocation(pr, 'lean');
+  gl.uniform1f(gl.getUniformLocation(pr, 'overS'), OVER);
+  gl.uniform1i(gl.getUniformLocation(pr, 'face'), 0);
+
+  const count = M * M;
+  const ux = new Float32Array(count), uy = new Float32Array(count), vx = new Float32Array(count), vy = new Float32Array(count);
+  const rest = new Float32Array(count * 2), dyn = new Float32Array(count * 3), sx = new Float32Array(count), sy = new Float32Array(count);
+  for (let j = 0, k = 0; j < M; j++) for (let i = 0; i < M; i++) { rest[k++] = ORIGIN + i * SPAN; rest[k++] = ORIGIN + j * SPAN; }
+  const idx = new Uint16Array(N * N * 6);
+  for (let j = 0, k = 0; j < N; j++) for (let i = 0; i < N; i++) { const a = j * M + i, b = a + 1, c = a + M, d = c + 1; idx[k++] = a; idx[k++] = c; idx[k++] = b; idx[k++] = b; idx[k++] = c; idx[k++] = d; }
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, rest, gl.STATIC_DRAW);
+  const aa = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(aa); gl.vertexAttribPointer(aa, 2, gl.FLOAT, false, 0, 0);
+  const dynBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, dynBuf); gl.bufferData(gl.ARRAY_BUFFER, dyn, gl.DYNAMIC_DRAW);
+  const ad = gl.getAttribLocation(pr, 'd'), as = gl.getAttribLocation(pr, 's');
+  gl.enableVertexAttribArray(ad); gl.vertexAttribPointer(ad, 2, gl.FLOAT, false, 12, 0);
+  gl.enableVertexAttribArray(as); gl.vertexAttribPointer(as, 1, gl.FLOAT, false, 12, 8);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(0, 0, 0, 0);
+
+  // 抓住一把“皮肤”：离按下点越近的网格点，越完全地跟着手走
+  let brush = null;
+  function takeHold(u, v, radius = .22) {
+    const list = [];
+    for (let k = 0; k < count; k++) {
+      const dx = rest[k * 2] + ux[k] - u, dy = rest[k * 2 + 1] + uy[k] - v, w = Math.exp(-(dx * dx + dy * dy) / (radius * radius));
+      if (w > .02) list.push([k, w, ux[k], uy[k]]);
+    }
+    brush = {u, v, list, px: 0, py: 0};
+  }
+  // 防折叠：每行每列都强制保持顺序和最小间距
+  const GAP = SPAN * .34, lineA = new Float32Array(M), lineB = new Float32Array(M), lineP = new Float32Array(M);
+  const restX = new Float32Array(count), restY = new Float32Array(count);
+  for (let k = 0; k < count; k++) { restX[k] = rest[k * 2]; restY[k] = rest[k * 2 + 1]; }
+  function order(start, stride, field, base) {
+    for (let i = 0; i < M; i++) { const k = start + i * stride; lineP[i] = base[k] + field[k]; }
+    lineA[0] = lineP[0]; for (let i = 1; i < M; i++) lineA[i] = Math.max(lineP[i], lineA[i - 1] + GAP);
+    lineB[N] = lineP[N]; for (let i = N - 1; i >= 0; i--) lineB[i] = Math.min(lineP[i], lineB[i + 1] - GAP);
+    for (let i = 0; i < M; i++) { const k = start + i * stride; field[k] = (lineA[i] + lineB[i]) / 2 - base[k]; }
+  }
+  function untangle() { for (let p = 0; p < 2; p++) { for (let j = 0; j < M; j++) order(j * M, 1, sx, restX); for (let i = 0; i < M; i++) order(i, M, sy, restY); } }
+
+  const H = 1 / 240; let simLeft = 0;
+  function step(dt) {
+    const c2 = C * C, wo2 = WOBBLE * WOBBLE;
+    for (let j = 1; j < N; j++) for (let i = 1; i < N; i++) {
+      const k = j * M + i, l = k - 1, r = k + 1, t = k - M, b = k + M;
+      const lx = ux[l] + ux[r] + ux[t] + ux[b] - 4 * ux[k], ly = uy[l] + uy[r] + uy[t] + uy[b] - 4 * uy[k];
+      const lvx = vx[l] + vx[r] + vx[t] + vx[b] - 4 * vx[k], lvy = vy[l] + vy[r] + vy[t] + vy[b] - 4 * vy[k];
+      vx[k] += (c2 * lx - wo2 * ux[k] - GAMMA * vx[k] + NU * lvx) * dt;
+      vy[k] += (c2 * ly - wo2 * uy[k] - GAMMA * vy[k] + NU * lvy) * dt;
+    }
+    if (brush) for (const [k, w, u0, v0] of brush.list) {
+      const K = 3000 * w, D = 90 * w;
+      vx[k] += ((u0 + brush.px * w - ux[k]) * K - vx[k] * D) * dt;
+      vy[k] += ((v0 + brush.py * w - uy[k]) * K - vy[k] * D) * dt;
+    }
+    for (let k = 0; k < count; k++) { ux[k] += vx[k] * dt; uy[k] += vy[k] * dt; }
+  }
+  function poke(u, v, dx, dy, radius = .09) {
+    for (let k = 0; k < count; k++) {
+      const ax = rest[k * 2] - u, ay = rest[k * 2 + 1] - v, w = Math.exp(-(ax * ax + ay * ay) / (radius * radius));
+      vx[k] += dx * w; vy[k] += dy * w;
+    }
+  }
+
+  let alphaMap = null, ready = false, visible = true, last = performance.now();
+  let pu = .5, pv = .5, pressed = false, onHead = false, lastX = 0, lastY = 0, awake = false;
+  let leanX = 0, leanY = 0, lvX = 0, lvY = 0;
+  const toUv = (x, y) => { const r = canvas.getBoundingClientRect(); return [((x - r.left) / r.width - .5) * OVER + .5, ((y - r.top) / r.height - .5) * OVER + .5]; };
+  const solid = (u, v) => alphaMap && u >= 0 && v >= 0 && u < 1 && v < 1 && alphaMap[((v * 128 | 0) * 128 + (u * 128 | 0)) * 4 + 3] > 40;
+
+  addEventListener('pointermove', e => {
+    const dx = e.clientX - lastX, dy = e.clientY - lastY; lastX = e.clientX; lastY = e.clientY;
+    [pu, pv] = toUv(e.clientX, e.clientY); awake = true;
+    onHead = solid(pu, pv);
+    wrap.style.cursor = pressed ? 'grabbing' : onHead ? 'grab' : '';
+    if (onHead && !pressed) poke(pu, pv, dx * .00035, dy * .00035, .07);   // 鼠标划过会轻轻带动
+    if (pressed && brush) {
+      let px = pu - brush.u, py = pv - brush.v; const L = Math.hypot(px, py), lim = .24;
+      if (L > 0) { const k = lim * (1 - Math.exp(-L / lim)) / L; px *= k; py *= k; }
+      brush.px = px; brush.py = py;
+    }
+  });
+  wrap.addEventListener('pointerdown', e => {
+    const [u, v] = toUv(e.clientX, e.clientY);
+    if (!solid(u, v)) return;
+    pressed = true; takeHold(u, v); hint.classList.add('gone');
+    wrap.setPointerCapture(e.pointerId); e.preventDefault();
+  });
+  const release = () => { if (!pressed) return; const tap = brush && Math.hypot(brush.px, brush.py) < .03; const b = brush; pressed = false; brush = null; wrap.style.cursor = onHead ? 'grab' : ''; if (tap && b) poke(b.u, b.v, 0, .5, .06); };
+  addEventListener('pointerup', release); addEventListener('pointercancel', release);
+  // 鼠标移到“联系我”按钮上，头像轻轻弹一下
+  document.querySelectorAll('.contact-btn').forEach(b => b.addEventListener('pointerenter', () => poke(.5, .45, 0, -.6, .3)));
+
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }, {threshold: 0}).observe(canvas);
+  new ResizeObserver(() => { const r = Math.min(devicePixelRatio || 1, 2), b = canvas.getBoundingClientRect(); canvas.width = b.width * r; canvas.height = b.height * r; gl.viewport(0, 0, canvas.width, canvas.height); }).observe(canvas);
+
+  function frame(now) {
+    requestAnimationFrame(frame);
+    const dt = Math.min(.04, (now - last) / 1000); last = now;
+    if (!ready || !visible) return;
+    const tx = (pressed && brush ? brush.px * .16 : awake ? (pu - .5) * .012 : 0) + Math.sin(now * .0009) * .0015;
+    const ty = (pressed && brush ? brush.py * .16 : awake ? (pv - .46) * .008 : 0) + Math.sin(now * .0013) * .0022;
+    lvX += ((tx - leanX) * 70 - lvX * 8) * dt; lvY += ((ty - leanY) * 70 - lvY * 8) * dt;
+    leanX += lvX * dt; leanY += lvY * dt;
+    simLeft += dt; let steps = 0;
+    while (simLeft >= H && steps < 9) { step(H); simLeft -= H; steps++; }
+    if (steps === 9) simLeft = 0;
+    for (let j = 0; j < M; j++) for (let i = 0; i < M; i++) {
+      const k = j * M + i, edge = i === 0 || j === 0 || i === N || j === N;
+      sx[k] = edge ? ux[k] : (ux[k] * 4 + ux[k - 1] + ux[k + 1] + ux[k - M] + ux[k + M]) / 8;
+      sy[k] = edge ? uy[k] : (uy[k] * 4 + uy[k - 1] + uy[k + 1] + uy[k - M] + uy[k + M]) / 8;
+    }
+    untangle();
+    for (let k = 0, o = 0; k < count; k++) {
+      dyn[o++] = sx[k]; dyn[o++] = sy[k];
+      const r = k % M, c = k / M | 0; let s = 1;
+      if (r > 0 && r < N && c > 0 && c < N) s = Math.max(.86, Math.min(1.16, 1 - ((sx[k + 1] - sx[k - 1]) + (sy[k + M] - sy[k - M])) * 1.8));
+      dyn[o++] = s;
+    }
+    gl.bindBuffer(gl.ARRAY_BUFFER, dynBuf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, dyn);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform2f(uLean, leanX, leanY);
+    gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_SHORT, 0);
+  }
+
+  const img = new Image();
+  img.onload = () => {
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+    const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+    for (const [p, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, p, v);
+    const a = document.createElement('canvas'); a.width = a.height = 128;
+    const ac = a.getContext('2d', {willReadFrequently: true}); ac.drawImage(img, 0, 0, 128, 128);
+    alphaMap = ac.getImageData(0, 0, 128, 128).data;
+    fallback.style.visibility = 'hidden'; ready = true; requestAnimationFrame(frame);
+  };
+  img.onerror = () => hint.remove();
+  img.src = fallback.src;
+})();
+</script>
+<script>
+/* ===== 中英切换 ===== */
+(() => {
+  const EN = {"t0": "About", "t1": "Skills", "t2": "Cases", "t3": "Resume", "t4": "Contact", "t5": "Drag me", "t6": "I turn what users say<br>into work a team can act on.<small>M.A. in English Translation, Class of 2027</small>", "t7": "Contact me", "t8": "Overseas Discord communities built from scratch", "t9": "Median time to first token on a key channel", "t10": "Python troubleshooting scripts written with Claude Code", "t11": "Top-level English test for English majors", "t12": "1 day", "t13": "To find the cause and restore company-wide Feishu login", "t14": "Docs that let others pick up my work", "t15": "Members in the largest community", "t16": "Documented troubleshooting cases", "t17": "25 / month", "t18": "Export orders I handled on my own in a trade internship", "t19": "5 events", "t20": "Large graduate events I coordinated", "t21": "CN / EN", "t22": "Working directly with users and clients at home and abroad", "t23": "Automating repetitive work with AI tools", "t24": "View resume", "t25": "Business English for my bachelor’s, English Translation for my master’s. As a translator, I kept asking one question: how do I make sure the other person really understands? In operations, it turned out to be the same question.", "t26": "Bachelor’s", "t27": "Graduated", "t28": "Master’s", "t29": "In progress", "t30": "TEM-8", "t31": "Business English", "t32": "English Translation", "t33": "Zhengzhou Normal University", "t34": "Shanxi Normal University", "t35": "Core courses: Foreign Trade Documentation, Intercultural Communication, Business Communication and Writing, Business Translation", "t36": "As a student records assistant, I streamlined the status-change process and checked records one by one. Business English is also what led me to my first internship in foreign trade.", "t37": "Core courses: Computer-Aided Translation, Advanced Chinese–English Interpreting and Translation, Japanese (second foreign language)", "t38": "As a Graduate Student Union officer, I coordinated equipment and staffing for 5 large graduate events and handled on-site issues.", "t39": "From languages,<br>step by step, to products.", "t40": "My first internship was in foreign trade, working with overseas clients, freight forwarders and customs brokers. Then I moved into AI companies, starting with data labeling and quality checks and growing into user and platform operations. Each step added a skill: communicating, judging quality, tracing problems and getting things done.", "t41": "Foreign trade", "t42": "Henan Dexi Chemical", "t43": "Foreign Trade Documentation Intern", "t44": "My first time working directly with overseas clients: I handled export orders on my own, about 25 a month, coordinating freight forwarders, customs brokers and finance to ship on time.", "t45": "End-to-end orders", "t46": "Multi-party coordination", "t47": "English email", "t48": "AI content &amp; data", "t49": "ThinRedLine", "t50": "AI Data &amp; Product Operations Intern", "t51": "My first step into AI products: from labeling and evaluating AI output to running content publishing and quality control for an audiobook app, plus research on overseas competitors.", "t52": "Data labeling", "t53": "Content QC", "t54": "Competitor analysis", "t55": "2026.07 – Present", "t56": "Product operations", "t57": "Apex Intelligence", "t58": "Product Operations Intern", "t59": "From users to the platform: I built overseas communities from scratch and gathered feedback, then started tracing live issues, writing scripts with AI and turning what I learned into SOPs.", "t60": "Community ops", "t61": "Troubleshooting", "t62": "AI workflow", "t63": "Five things I can do. Each one has a real example in the cases below.", "t64": "User &amp; community operations", "t65": "I can build a user community from scratch, talk with users at home and abroad in Chinese and English, turn their own words into requirements the team can use, and follow them through to release.", "t66": "Troubleshooting &amp; follow-through", "t67": "When users report something slow or broken, I break the problem into stages and measure each one, find the root cause and who owns it, and bring the evidence to engineering and suppliers to get it fixed.", "t68": "Project delivery &amp; risk control", "t69": "For changes that involve several parties, I set the order first, write down the impact and how to roll back, then coordinate everyone and only close out once it’s verified.", "t70": "AI-powered workflows", "t71": "I use Claude Code to turn repetitive lookups and reports into scripts, with clear rules for the AI: it finds and crunches the data, I make the calls.", "t72": "Content quality control", "t73": "I check content quality dimension by dimension, group recurring issues, and push for fixes at the source instead of redoing items one by one.", "t74": "See case 01", "t75": "See case 02", "t76": "See case 03", "t77": "See case 04", "t78": "See case 05", "t79": "Each case backs up one of the skills above: what happened, what I did, and how it turned out.", "t80": "Proves skill 01 · User &amp; community operations", "t81": "Proves skill 02 · Troubleshooting &amp; follow-through", "t82": "Proves skill 03 · Project delivery &amp; risk control", "t83": "Proves skill 04 · AI-powered workflows", "t84": "Proves skill 05 · Content quality control", "t85": "Situation", "t86": "What I did", "t87": "Result", "t88": "Building Discord communities from scratch", "t89": "The product serves users in China and abroad, and needed a place to talk with them directly and collect feedback.", "t90": "I built 4 Discord communities and ran a WeChat user group in China. I organized channels around how people use the product, wrote announcements in English, answered questions every day, and passed useful feedback to engineering, following it through to release.", "t91": "The largest community reached about <span class=\"hl\">70 members</span>. Activity peaked around product updates, so I made release notes a regular community moment.", "t92": "Feedback process", "t93": "Collect", "t94": "Filter", "t95": "Hand off to engineering", "t96": "Follow to release", "t97": "See community screenshots", "t98": "Fixing slow responses on a key channel", "t99": "On the company’s LLM API platform, one key channel was very slow: users waited a long time to see the first token.", "t100": "I went through the usage logs request by request and timed each stage of a request separately. The time was being lost in connection reuse on the cross-border link. I gathered the evidence, worked with the supplier and engineers to change the transfer protocol, then re-measured the same way.", "t101": "Median time to first token fell from <span class=\"hl\">176 s at peak to about 6 s</span>.", "t102": "Median time to first token", "t103": "Before", "t104": "After", "t105": "176 s", "t106": "~6 s", "t107": "See troubleshooting screenshots", "t108": "Migrating company-wide Feishu login", "t109": "Feishu (Lark) login to the company’s admin console stopped working: the old domain was blocked, and the Feishu app only had the old domain registered as its callback.", "t110": "I found the cause and planned the migration, got collaborator access from the app’s developer, and did the setup myself in a safe order: add the new callback, switch the server address, and keep the old callback for now.", "t111": "Restored <span class=\"hl\">Feishu login for the whole company</span> the same day, with the impact and rollback written down before every change.", "t112": "Order of work", "t113": "Diagnose: the callback didn’t match the live domain", "t114": "Plan: add the new callback, then switch the server address, keeping the old callback", "t115": "Coordinate: get collaborator access to the Feishu app", "t116": "Verify: log in for real, then remove the old callback", "t117": "Automating daily lookups with Claude Code", "t118": "Usage reports, log lookups and latency checks came up almost every day, and used to mean exporting records one by one and adding them up in Excel.", "t119": "I wrote 6 Python scripts with Claude Code: looking up usage logs, totaling usage and cost, comparing cache hits, and timing latency by stage. I also documented the system and my troubleshooting methods, and set rules for the AI: read-only by default, confirm before any config change, never expose credentials.", "t120": "Reporting requests now <span class=\"hl\">take a single run</span>. Cases 02 and 03 were investigated the same way: the AI gathers the evidence, I make the call.", "t121": "The AI finds and crunches the data; I judge and sign off", "t122": "Read-only queries", "t123": "Cross-checks", "t124": "Evidence", "t125": "Human sign-off", "t126": "Execute &amp; verify", "t127": "I also built this site with Claude Code.", "t128": "Quality control for AI audiobooks", "t129": "For an AI audiobook app, I ran the full publishing workflow and was the last check before content went live.", "t130": "I checked scripts, audio, music, summaries and tables of contents item by item and stopped substandard content, then grouped recurring issues and reported them to product and engineering.", "t131": "Substandard content was caught before release, and recurring issues drove improvements to the generation pipeline and review standards, so fixes moved from <span class=\"hl\">one book at a time to a whole class of problems</span>.", "t132": "Common issue types", "t133": "Voice glitches", "t134": "Misaligned contents", "t135": "Missing summaries", "t136": "Mismatched music", "t137": "See backend screenshot", "t138": "Behind the cases", "t139": "Original screenshots from the cases. Other people’s information and company business data have been removed or blurred. Click an image to enlarge it.", "t140": "<span>01</span>ASI-Bench overseas community", "t141": "<span>02</span>Tracing the slow channel", "t142": "<span>05</span>Quality control for AI audiobooks", "t143": "<b>Channel structure</b>: sections follow the user journey, from getting started and using the benchmark to contributing and discussion, plus an internal staff channel.", "t144": "<b>My review-status announcement</b>: when submissions grew and reviews started to queue up, I explained the situation, set the expectation of a reply within 5 days, and told people where to follow progress and how to reach us.", "t145": "<b>Clues from the usage logs</b>: checking time to first token and total time for each request to see which channels and request types were slow. Users, tokens, costs and billing details are blurred.", "t146": "<b>Re-measuring after the change</b>: with Claude Code, I split requests by start time into before and after the change (p50 / p90). The 176 s on the card is the peak-hour median before the change; this table covers the whole period before and after, so the numbers differ.", "t147": "<b>Content production backend</b>: every book goes through four stages, script, audio, BGM and final product, each with its own status, and the finished script is scored on content safety, coverage, narrative quality and more. I reviewed each book here and decided whether to send it back, reject it, or submit it for final review.", "t148": "If you’re looking for someone who works well with users and gets problems solved, I’d love to hear from you.", "t149": "Email me", "t150": "Download resume (PDF)", "u1": "See screenshots", "u2": "Other people’s information and company business data have been removed or blurred. Click an image to view it full size.", "u3": "Close"};
+  const ATTR = {"页面导航": "Page navigation", "成果关键词": "Highlights", "赵籽言在花墙前": "Zhao Ziyan in front of a flower wall", "郑州师范学院校园，湖面倒映着晚霞": "Zhengzhou Normal University campus, with the sunset reflected in the lake", "山西师范大学校门": "Main gate of Shanxi Normal University", "首字响应时间中位数从 176 秒降到约 6 秒": "Median time to first token fell from 176 s to about 6 s", "ASI-Bench Community 的频道列表，分为 START HERE、USE ASI-BENCH、CONTRIBUTE、COMMUNITY、STAFF 五个分区": "Channel list of ASI-Bench Community, in five sections: START HERE, USE ASI-BENCH, CONTRIBUTE, COMMUNITY and STAFF", "我写的英文公告 Quick task review update：说明投稿增多、审核一般在 5 天内回复，以及去哪里看进展": "My English announcement, Quick task review update: submissions are growing, reviews usually get a reply within 5 days, and where to follow progress", "Apex 后台使用日志，每条请求显示模型、Tokens、首字时间和总耗时；用户、令牌、费用等信息已打码": "Apex admin usage log showing model, tokens, time to first token and total time for each request; users, tokens and costs are blurred", "改动前后各渠道首字时间对比表，渠道 39 从 53 秒 / 502 秒降到 6.4 秒 / 16 秒": "Before-and-after table of time to first token by channel; channel 39 went from 53 s / 502 s to 6.4 s / 16 s", "书评自动生成系统的任务管理页：按初审、终审状态筛选，每本书显示讲书稿、音频、BGM、成品四个阶段的状态和评估结果，可以初审不通过、初审打回或通过终审": "Task page of the book review generation system: filters by first and final review status, with each book's stage status (script, audio, BGM, final) and scores, and actions to reject, send back or pass to final review", "赵籽言-简历.pdf": "Zhao-Ziyan-Resume.pdf", "赵籽言的 AI 插画形象": "AI-generated illustration of Zhao Ziyan"};
+  const META = {"title": ["赵籽言｜作品集", "Zhao Ziyan | Portfolio"], "desc": ["赵籽言的个人作品集：用户与社群运营、问题定位、项目推进与 AI 工作流。", "Zhao Ziyan's portfolio: user and community operations, troubleshooting, project delivery and AI workflows."]};
+  const REVEAL = {zh: document.getElementById('reveal').getAttribute('aria-label'), en: "I’m Zhao Ziyan, with over a year of operations internships in AI. I’ve worked on three kinds of products: content publishing and quality control for an AI audiobook app, overseas and domestic user communities and product walkthroughs for a research platform, and channel and cost operations for an LLM API platform. I’m good at tracing problems from user feedback and data and getting engineering to fix them, and I use Claude Code to write scripts that speed up repetitive work."};
+  const btn = document.getElementById('langBtn');
+  const desc = document.querySelector('meta[name="description"]');
+  const els = [...document.querySelectorAll('[data-i18n]')];
+  const attrEls = [...document.querySelectorAll('[alt],[aria-label],[download]')];
+  els.forEach(el => { el.dataset.zh = el.innerHTML; });
+  attrEls.forEach(el => ['alt', 'aria-label', 'download'].forEach(a => { if (el.hasAttribute(a)) el.setAttribute('data-zh-' + a, el.getAttribute(a)); }));
+
+  function setLang(lang, save) {
+    const en = lang === 'en';
+    document.documentElement.lang = en ? 'en' : 'zh-CN';
+    els.forEach(el => { el.innerHTML = en ? (EN[el.dataset.i18n] || el.dataset.zh) : el.dataset.zh; });
+    attrEls.forEach(el => ['alt', 'aria-label', 'download'].forEach(a => {
+      const zh = el.getAttribute('data-zh-' + a); if (zh == null) return;
+      el.setAttribute(a, en && ATTR[zh] ? ATTR[zh] : zh);
+    }));
+    document.title = META.title[en ? 1 : 0];
+    if (desc) desc.setAttribute('content', META.desc[en ? 1 : 0]);
+    btn.textContent = en ? '中' : 'EN';
+    btn.setAttribute('aria-label', en ? '切换到中文' : 'Switch to English');
+    if (window.__setRevealText) window.__setRevealText(REVEAL[en ? 'en' : 'zh']);
+    if (window.__relayout) window.__relayout();
+    if (save) try { localStorage.setItem('lang', lang); } catch (e) {}
+  }
+  btn.addEventListener('click', () => setLang(document.documentElement.lang === 'en' ? 'zh' : 'en', true));
+  let initial = 'zh';
+  const q = new URLSearchParams(location.search).get('lang');
+  if (q === 'en' || q === 'zh') initial = q;
+  else { try { initial = localStorage.getItem('lang') || 'zh'; } catch (e) {} }
+  if (initial === 'en') setLang('en', false);
+})();
+</script>
+<script>
+/* ===== 操作痕迹弹窗：只有点按钮才显示截图 ===== */
+(() => {
+  document.querySelectorAll('.trace-btn').forEach(btn => btn.addEventListener('click', () => {
+    const d = document.getElementById(btn.dataset.trace);
+    if (!d || typeof d.showModal !== 'function') return;
+    d.showModal();
+    document.body.style.overflow = 'hidden';
+  }));
+  document.querySelectorAll('.trace-dialog').forEach(d => {
+    d.querySelector('.trace-close').addEventListener('click', () => d.close());
+    d.addEventListener('close', () => { document.body.style.overflow = ''; });
+    // 点窗口外的遮罩关闭
+    d.addEventListener('click', e => {
+      if (e.target !== d) return;
+      const r = d.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close();
+    });
+  });
+})();
+</script>
+</body>
+</html>
